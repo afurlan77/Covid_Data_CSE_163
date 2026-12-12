@@ -57,3 +57,17 @@ def test_merge_variants():
     result = data.merge_variants(deaths, svi)
     assert result['variant'].tolist() == ['original', 'delta', 'omicron']
     assert result['deaths'].tolist() == [50, 40, 80]
+
+
+def main():
+
+    test_merge_variants()
+    test_merge_all()
+    test_merge_places()
+    test_merge_svi()
+    test_get_annual_deaths()
+    print('All tests passed')
+
+
+if __name__ == '__main__':
+    main()
