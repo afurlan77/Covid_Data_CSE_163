@@ -81,6 +81,20 @@ def disease_regression(df):
     ols_reduced, reduced_table = calc_ols(z_df, keep, 'death_rate')
     reduced_table.to_csv('disease_ols_reduced.csv', index_label='predictor')
 
+    coefs = reduced_table.drop(index='const').sort_values('coef')
+    labels = coefs.index.str.replace('_AdjPrev', '')
+    labels = labels.str.replace('EP_AGE65', 'Age 65+')
+
+    lower_err = coefs['coef'] - coefs['ci_low']
+    upper_err = coefs['ci_high'] - coefs['coef']
+    plt.errorbar(coefs['coef'], labels, xerr=[lower_err, upper_err],
+                 fmt='o')
+    plt.axvline(0, color='black')
+    plt.xlabel('Change in deaths per 100,000 (per 1 SD increase)')
+    plt.title('Chronic disease and age vs. COVID-19 death rate (2020)')
+    plt.savefig('disease_coefficients.png', bbox_inches='tight')
+    plt.close()
+
 
 def main():
     deaths, deaths_na = load_deaths()
