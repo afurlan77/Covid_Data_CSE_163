@@ -29,17 +29,26 @@ places = pd.DataFrame({
 
 
 def test_get_annual_deaths():
+    '''
+    Verify annual deaths calculation
+    '''
     result = data.get_annual_deaths(deaths)
     assert result['deaths'].tolist() == [50]
 
 
 def test_merge_svi():
+    '''
+    Verify SVI merge function
+    '''
     result = data.merge_svi(svi, data.get_annual_deaths(deaths))
     assert result['deaths'].tolist() == [50]
     assert result['death_rate'].tolist() == [50.0]
 
 
 def test_merge_places():
+    '''
+    Verify places merge function
+    '''
     combined_svi = data.merge_svi(svi, data.get_annual_deaths(deaths))
     result = data.merge_places(places, combined_svi)
     assert result['death_rate'].tolist() == [50.0]
@@ -47,6 +56,9 @@ def test_merge_places():
 
 
 def test_merge_all():
+    '''
+    Verify combined merge function
+    '''
     combined_svi = data.merge_svi(svi, data.get_annual_deaths(deaths))
     result = data.merge_all(combined_svi, places)
     assert 'RPL_THEMES' in result.columns
@@ -54,6 +66,9 @@ def test_merge_all():
 
 
 def test_merge_variants():
+    '''
+    Verify cross-years merge + varians of disease
+    '''
     result = data.merge_variants(deaths, svi)
     assert result['variant'].tolist() == ['original', 'delta', 'omicron']
     assert result['deaths'].tolist() == [50, 40, 80]
